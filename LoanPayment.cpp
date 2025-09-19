@@ -1,20 +1,69 @@
-// LoanPayment.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+/*
+* File: LoanPayment 
+* Programer: Sarah Roberts
+* Date: 9/19/2025
+*/
+// This program is designed to caluate the monthly payments based on interest 
+
 
 #include <iostream>
+#include <iomanip>
+#include <cmath>
+
+using namespace std; 
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	// Payment = Mpay		
+	// L = Loan Amount = loanAmt			(L = loanAmt)
+	// R = ARate/ 12 = MRate				(R = MRate)
+	// N = Number of payment = numPay		(N = numPay)
+
+
+	double loanAmt, ARate; 
+	int numPay; 
+
+	// Get loan amount 
+	cout << "Please enter loan amount: ";
+	cin >> loanAmt; 
+
+	// Get annual rate
+	cout << "Please enter annual interest rate: "; 
+	cin >> ARate; 
+
+	// Get num of payments
+	cout << "Please enter number of payments "; 
+	cin >> numPay; 
+	cout << "_______________________________________________________________________\n" ;
+	cout << "          \n"; 
+	
+	// Calculate monthly rate 
+	double MRate = ARate / 12 / 100; 
+
+	// Apply to formula 
+	// L needs to be multed by numerator ( pow(1 + MRate, numPay) )
+	// R needs to be multed by (1+R)^N
+	// (1+R)^N = pow(1 + MRate, numPay)
+	// numerator needs to be divided by (1+R)^N - 1 = (pow(1 + MRate, numPay) - 1)
+	//MPay = Monthly payment 
+
+
+	double MPay = (loanAmt * (MRate * pow(1 + MRate, numPay))) / ((pow(1 + MRate, numPay) - 1)); 
+
+	// Calculate amount paid back and interest paid
+	double AmtPayB = MPay * numPay; 
+	double IntPay = AmtPayB - loanAmt; 
+
+	// Display to user 
+
+	setprecision(3); 
+
+	cout << "Loan Amount :  " << loanAmt << endl ; 
+	cout << "Monthly Interest Rate : " << MRate << endl ;
+	cout << "Number of Payments : " << numPay << endl ;
+	cout << "Amount Paid Back : " << AmtPayB << endl ;
+	cout << "Interest Paid : " << IntPay << endl;
+
+	return 0; 
+
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
